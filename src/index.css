@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #14110e;
+  --color-ink-2: #1c1815;
+  --color-ink-3: #262019;
+  --color-line: #3a3129;
+  --color-gold: #c9a24d;
+  --color-gold-dim: #8f7238;
+  --color-cinnabar: #c8503c;
+  --color-jade: #4f9d7a;
+  --color-azure: #5b86b5;
+  --color-paper: #e8e2d6;
+  --color-paper-dim: #9c948a;
+
+  --font-serif-cn: 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-serif-cn);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 干支、数字用等宽字形便于对齐 */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility card {
+  background: var(--color-ink-2);
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+}
+
+/* 摇卦铜钱翻转 */
+@keyframes coin-flip {
+  0% { transform: rotateY(0deg) translateY(0); }
+  50% { transform: rotateY(540deg) translateY(-14px); }
+  100% { transform: rotateY(1080deg) translateY(0); }
+}
+.coin-spin {
+  animation: coin-flip 0.62s ease-in-out;
+}
+
+/* 新排出之爻淡入 */
+@keyframes yao-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.yao-in {
+  animation: yao-in 0.28s ease-out;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 3px;
+}
