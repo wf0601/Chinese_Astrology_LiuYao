@@ -13,6 +13,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@rolldown/binding-darwin-x64": "^1.2.4",
+    "@tailwindcss/oxide-darwin-x64": "^4.3.3",
     "lunar-typescript": "^1.8.6",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"

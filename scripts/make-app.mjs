@@ -79,7 +79,11 @@ if (existsSync(src)) {
       });
     }
   }
-  execFileSync('iconutil', ['-c', 'icns', iconset, '-o', join(resources, 'app.icns')]);
+  try {
+    execFileSync('iconutil', ['-c', 'icns', iconset, '-o', join(resources, 'app.icns')]);
+  } catch {
+    console.warn('图标生成失败，已继续生成应用；应用会使用系统默认图标。');
+  }
   await rm(iconset, { recursive: true, force: true });
 }
 
